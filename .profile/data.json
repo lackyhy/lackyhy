@@ -1,17 +1,21 @@
 {
- "key": "faeb995",
+ "key": "370b0b96",
  "stars": 15,
- "contributions": 317,
- "repos": 19,
+ "contributions": 334,
+ "repos": 20,
  "followers": 7,
  "languages": [
   [
    "Python",
-   871500
+   874352
   ],
   [
    "C++",
    701048
+  ],
+  [
+   "Rust",
+   327001
   ],
   [
    "Swift",
@@ -24,10 +28,6 @@
   [
    "C",
    123310
-  ],
-  [
-   "Rust",
-   65020
   ],
   [
    "Lua",
@@ -111,7 +111,7 @@
   ],
   [
    {
-    "c": 0,
+    "c": 17,
     "day": 29,
     "today": true
    },
@@ -124,7 +124,7 @@
   ]
  ],
  "streak": {
-  "current": 0,
+  "current": 1,
   "longest": 5
  },
  "pins": [
@@ -218,6 +218,15 @@
    "fork": false,
    "stars": 1,
    "language": "Python",
+   "topics": []
+  },
+  {
+   "name": "asciikino",
+   "url": "https://github.com/lackyhy/asciikino",
+   "text": "Процедурное ASCII-кино в терминале",
+   "fork": false,
+   "stars": 0,
+   "language": "Rust",
    "topics": []
   },
   {
