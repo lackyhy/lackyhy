@@ -24,22 +24,18 @@
   ],
   "hero": {
     "greeting": "Hi, I'm",
-    "name": "Lcky",
-    "subtitle": "I deal with network issues and network setup.",
+    "name": "",
+    "subtitle": "I build interfaces and small useful tools.",
     "typing": true,
     "avatarShape": "cookie",
     "chips": [
       {
         "icon": "location_on",
-        "label": "Moscow"
+        "label": "Earth"
       },
       {
         "icon": "code",
-        "label": "C++ · Python"
-      },
-      {
-        "icon": "http",
-        "label": "HTTP/HTTPS"
+        "label": "TypeScript · Python"
       }
     ]
   },
@@ -102,17 +98,12 @@
   "projects": {
     "source": "manual",
     "repos": [
+      "7SCW",
       "Protocol-list",
-      "7SCW"
+      "servstat",
+      "asciikino"
     ],
-    "overrides": {
-      "Protocol-list": {
-        "text": "list of protocols and their description"
-      },
-      "7SCW": {
-        "text": "windows administration"
-      }
-    },
+    "overrides": {},
     "empty": "No description yet.",
     "fork": "Fork"
   },
@@ -136,16 +127,16 @@
   "socials": {
     "items": [
       {
-        "icon": "brand:discord",
-        "url": "https://discord.gg/A4VyFrNybX"
-      },
-      {
         "icon": "brand:telegram",
-        "url": "https://t.me/lackyhyyy666"
+        "url": "https://t.me/"
       },
       {
-        "icon": "brand:steam",
-        "url": "https://steamcommunity.com/id/lackyhyyy_Xxx/"
+        "icon": "brand:discord",
+        "url": "https://discord.com/"
+      },
+      {
+        "icon": "brand:x",
+        "url": "https://x.com/"
       }
     ],
     "variant": "chip",
@@ -157,8 +148,14 @@
       {
         "icon": "language",
         "label": "My website",
-        "url": "https://lcky.ru",
+        "url": "https://example.com",
         "style": "filled"
+      },
+      {
+        "icon": "book_2",
+        "label": "All repositories",
+        "url": "",
+        "style": "tonal"
       }
     ]
   }
