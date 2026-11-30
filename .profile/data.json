@@ -1,6 +1,6 @@
 {
- "key": "370b0b96",
- "stars": 15,
+ "key": "fc09f5e3",
+ "stars": 16,
  "contributions": 334,
  "repos": 20,
  "followers": 7,
@@ -15,7 +15,7 @@
   ],
   [
    "Rust",
-   327001
+   332428
   ],
   [
    "Swift",
@@ -113,9 +113,13 @@
    {
     "c": 17,
     "day": 29,
+    "today": false
+   },
+   {
+    "c": 0,
+    "day": 30,
     "today": true
    },
-   null,
    null,
    null,
    null,
@@ -164,6 +168,15 @@
    "fork": false,
    "stars": 2,
    "language": "Python",
+   "topics": []
+  },
+  {
+   "name": "asciikino",
+   "url": "https://github.com/lackyhy/asciikino",
+   "text": "Процедурное ASCII-кино в терминале",
+   "fork": false,
+   "stars": 1,
+   "language": "Rust",
    "topics": []
   },
   {
@@ -218,15 +231,6 @@
    "fork": false,
    "stars": 1,
    "language": "Python",
-   "topics": []
-  },
-  {
-   "name": "asciikino",
-   "url": "https://github.com/lackyhy/asciikino",
-   "text": "Процедурное ASCII-кино в терминале",
-   "fork": false,
-   "stars": 0,
-   "language": "Rust",
    "topics": []
   },
   {
