@@ -1,8 +1,8 @@
 {
- "key": "fc09f5e3",
+ "key": "a6f8254d",
  "stars": 16,
- "contributions": 334,
- "repos": 20,
+ "contributions": 341,
+ "repos": 21,
  "followers": 7,
  "languages": [
   [
@@ -15,7 +15,7 @@
   ],
   [
    "Rust",
-   332428
+   490238
   ],
   [
    "Swift",
@@ -111,12 +111,12 @@
   ],
   [
    {
-    "c": 17,
+    "c": 15,
     "day": 29,
     "today": false
    },
    {
-    "c": 0,
+    "c": 9,
     "day": 30,
     "today": true
    },
@@ -128,7 +128,7 @@
   ]
  ],
  "streak": {
-  "current": 1,
+  "current": 2,
   "longest": 5
  },
  "pins": [
@@ -231,6 +231,15 @@
    "fork": false,
    "stars": 1,
    "language": "Python",
+   "topics": []
+  },
+  {
+   "name": "ipaedit",
+   "url": "https://github.com/lackyhy/ipaedit",
+   "text": "TUI-редактор IPA: название, иконка, версия, Bundle ID и весь Info.plist",
+   "fork": false,
+   "stars": 0,
+   "language": "Rust",
    "topics": []
   },
   {
