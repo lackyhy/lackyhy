@@ -23,10 +23,10 @@ NAME = "Lcky"
 ABOUT = "пишу инструменты для серверов, сетей и терминала"
 PLACE = "Москва, Россия"
 STACK = "C++ · Go · Rust · TypeScript · Python · C"
-CONTACTS = [  # (подпись, ссылка) — ссылки пока заглушки, как в прежнем README
-    ("telegram", "https://t.me/"),
-    ("discord", "https://discord.com/"),
-    ("steam", "https://steamcommunity.com/"),
+CONTACTS = [  # (сервис, подпись, ссылка)
+    ("telegram", "@aboutLcky", "https://t.me/aboutLcky"),
+    ("discord", "сервер", "https://discord.gg/A4VyFrNybX"),
+    ("steam", "lackyhyyy_Xxx", "https://steamcommunity.com/id/lackyhyyy_Xxx"),
 ]
 PROJECTS = [  # (имя, язык, звёзды, описание, ascii-миниатюра)
     ("7SCW", "C++", 9, "консольный комбайн для управления Windows",
@@ -177,11 +177,12 @@ def build(fonts):
     out["whoami"] = svg(W, h, window(W, h, "lcky@moscow — zsh — 1:whoami", body), f"{NAME}: {ABOUT}. {PLACE}. Стек: {STACK}", fonts)
 
     # 2. кнопки контактов + «все репозитории»
-    for name, _ in CONTACTS + [("все репозитории →", REPOS_URL)]:
-        label = f"[ {name} ]"
+    for name, handle, _ in CONTACTS + [("все репозитории →", "", REPOS_URL)]:
+        label = f"[ {name} {handle} ]" if handle else f"[ {name} ]"
         bw = int(w(label, 15) + 36)
+        hs = f'<tspan class="d"> {t(handle)}</tspan>' if handle else ""
         inner = (f'<rect x=".5" y=".5" width="{bw - 1}" height="43" rx="8" fill="{BG}" stroke="{EDGE}"/>'
-                 f'<text x="{bw / 2}" y="27" font-size="15" text-anchor="middle"><tspan class="d">[ </tspan><tspan class="a b">{t(name)}</tspan><tspan class="d"> ]</tspan></text>')
+                 f'<text x="{bw / 2}" y="27" font-size="15" text-anchor="middle"><tspan class="d">[ </tspan><tspan class="a b">{t(name)}</tspan>{hs}<tspan class="d"> ]</tspan></text>')
         TEXTS.append(label)
         key = "btn-repos" if name.startswith("все") else "btn-" + name
         out[key] = svg(bw, 44, inner, name, fonts)
@@ -268,7 +269,7 @@ def img(k, attrs):
     return f'<img src="{names[k]}" {attrs}>'
 
 
-btns = "&nbsp;".join(f'<a href="{url}">{img("btn-" + n.split()[0], f'height="44" alt="{n}"')}</a>' for n, url in CONTACTS)
+btns = "&nbsp;".join(f'<a href="{url}">{img("btn-" + n, f'height="44" alt="{n} {h}"')}</a>' for n, h, url in CONTACTS)
 projs = PROJECTS
 cards = [f'<a href="https://github.com/lackyhy/{p[0]}">{img("proj-" + p[0].lower(), f'width="49%" alt="{p[0]}: {p[3]}"')}</a>' for p in projs]
 readme = f"""<div align="center">
