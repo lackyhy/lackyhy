@@ -1,16 +1,8 @@
-<div align="center">
-
-<img src="assets/term/whoami-a7412600.svg" width="100%" alt="Lcky — пишу инструменты для серверов, сетей и терминала">
-
-<a href="https://t.me/aboutLcky"><img src="assets/term/btn-telegram-a3e27cdd.svg" height="44" alt="telegram @aboutLcky"></a>&nbsp;<a href="https://discord.gg/A4VyFrNybX"><img src="assets/term/btn-discord-795d8188.svg" height="44" alt="discord сервер"></a>&nbsp;<a href="https://steamcommunity.com/id/lackyhyyy_Xxx"><img src="assets/term/btn-steam-a243211f.svg" height="44" alt="steam lackyhyyy_Xxx"></a>
-
-<img src="assets/term/projects-9523cef7.svg" width="100%" alt="ls -l ~/projects">
-
-<a href="https://github.com/lackyhy/7SCW"><img src="assets/term/proj-7scw-8ee44347.svg" width="49%" alt="7SCW: консольный комбайн для управления Windows"></a>&nbsp;<a href="https://github.com/lackyhy/servstat"><img src="assets/term/proj-servstat-31cc90e5.svg" width="49%" alt="servstat: мониторинг серверов: агент, хаб и трей"></a>
-<a href="https://github.com/lackyhy/asciikino"><img src="assets/term/proj-asciikino-1dd21873.svg" width="49%" alt="asciikino: процедурное ASCII-кино в терминале"></a>&nbsp;<a href="https://github.com/lackyhy/Protocol-list"><img src="assets/term/proj-protocol-list-a20eb70a.svg" width="49%" alt="Protocol-list: шпаргалка по кодам HTTP на русском"></a>
-
-<img src="assets/term/activity-02359ba7.svg" width="100%" alt="342 коммитов за год">
-
-<a href="https://github.com/lackyhy?tab=repositories"><img src="assets/term/btn-repos-6bb1de58.svg" height="44" alt="все репозитории"></a>
-
-</div>
+<p align="center">
+<img src="assets/term/whoami-09411194.svg" width="100%" alt="Lcky — пишу инструменты для серверов, сетей и терминала"><br>
+<a href="https://t.me/aboutLcky"><img src="assets/term/btn-telegram-9c43bce8.svg" width="33.333%" alt="telegram @aboutLcky"></a><a href="https://discord.gg/A4VyFrNybX"><img src="assets/term/btn-discord-f5ad6393.svg" width="33.333%" alt="discord сервер"></a><a href="https://steamcommunity.com/id/lackyhyyy_Xxx"><img src="assets/term/btn-steam-473a1b13.svg" width="33.333%" alt="steam lackyhyyy_Xxx"></a><br>
+<a href="https://github.com/lackyhy/7SCW"><img src="assets/term/proj-7scw-31664a69.svg" width="50%" alt="7SCW: консольный комбайн для управления Windows"></a><a href="https://github.com/lackyhy/servstat"><img src="assets/term/proj-servstat-35c96dd5.svg" width="50%" alt="servstat: мониторинг серверов: агент, хаб и трей"></a><br>
+<a href="https://github.com/lackyhy/asciikino"><img src="assets/term/proj-asciikino-49fd6898.svg" width="50%" alt="asciikino: процедурное ASCII-кино в терминале"></a><a href="https://github.com/lackyhy/Protocol-list"><img src="assets/term/proj-protocol-list-c0988e54.svg" width="50%" alt="Protocol-list: шпаргалка по кодам HTTP на русском"></a><br>
+<img src="assets/term/activity-196f4165.svg" width="100%" alt="349 коммитов за год"><br>
+<a href="https://github.com/lackyhy?tab=repositories"><img src="assets/term/btn-repos-0545374b.svg" width="100%" alt="все репозитории"></a>
+</p>

@@ -14,8 +14,9 @@ import urllib.request
 
 OUT = sys.argv[1]                                  # каталог репозитория профиля
 LOGIN = os.environ.get("PROFILE_LOGIN", "lackyhy")
-FONT_REGULAR = os.environ.get("FONT_REGULAR", os.path.expanduser("~/Library/Fonts/JetBrainsMonoNerdFont-Regular.ttf"))
-FONT_BOLD = os.environ.get("FONT_BOLD", os.path.expanduser("~/Library/Fonts/JetBrainsMonoNerdFont-Bold.ttf"))
+HERE = os.path.dirname(os.path.abspath(__file__))
+FONT_REGULAR = os.environ.get("FONT_REGULAR", os.path.join(HERE, "fonts", "JetBrainsMono-Regular.ttf"))
+FONT_BOLD = os.environ.get("FONT_BOLD", os.path.join(HERE, "fonts", "JetBrainsMono-Bold.ttf"))
 TOKEN = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN")
 
 # ── содержимое ─────────────────────────────────────────────────────────────
@@ -157,92 +158,111 @@ def svg(width, height, inner, label, fonts):
             f'role="img" aria-label="{escape(label)}"><title>{escape(label)}</title>{style(fonts)}{inner}</svg>')
 
 
+# Раскладка: всё в одной колонке шириной W. Соседние картинки идут без пробелов
+# (по 1/3 и 1/2 ширины), зазор GAP нарисован внутри картинок — так внешние края всех
+# блоков совпадают, а промежутки по горизонтали равны вертикальным (≈ 8px строки).
+W, GAP = 840, 8
+
+
+def panel(x0, x1, height, r=10):
+    """Прямоугольник карточки внутри картинки, отступив GAP/2 от «внутренних» краёв."""
+    return f'<rect x="{x0 + .5}" y=".5" width="{x1 - x0 - 1}" height="{height - 1}" rx="{r}" fill="{BG}" stroke="{EDGE}"/>'
+
+
+def insets(i, n, width):
+    left = GAP / 2 if i > 0 else 0
+    right = width - (GAP / 2 if i < n - 1 else 0)
+    return left, right
+
+
 def build(fonts):
     out = {}
-    W = 840
 
-    # 1. whoami
-    x, y = 26, 74
+    # 1. whoami — окно во всю ширину
+    x, y = 28, 78
     body, at = "", 0.3
     s, at = prompt_line("p1", x, y, "whoami", at); body += s
-    body += f'<g>{reveal(at)}<text x="{x}" y="{y + 50}" font-size="44" class="a b" style="filter:drop-shadow(0 0 10px rgba(255,178,46,.35))">{t(NAME)}</text>'
-    body += f'<text x="{x}" y="{y + 80}" font-size="15">{t(ABOUT)}<tspan class="d">{t("  ·  " + PLACE)}</tspan></text></g>'
+    body += f'<g>{reveal(at)}<text x="{x}" y="{y + 52}" font-size="46" class="a b" style="filter:drop-shadow(0 0 10px rgba(255,178,46,.35))">{t(NAME)}</text>'
+    body += f'<text x="{x}" y="{y + 84}" font-size="15">{t(ABOUT)}<tspan class="d">{t("  ·  " + PLACE)}</tspan></text></g>'
     at += 0.4
-    s, at = prompt_line("p2", x, y + 122, "cat ~/.stack", at); body += s
-    body += f'<g>{reveal(at)}<text x="{x}" y="{y + 148}" font-size="15" class="c">{t(STACK)}</text></g>'
+    s, at = prompt_line("p2", x, y + 128, "cat ~/.stack", at); body += s
+    body += f'<g>{reveal(at)}<text x="{x}" y="{y + 154}" font-size="15" class="c">{t(STACK)}</text></g>'
     at += 0.35
-    s, at = prompt_line("p3", x, y + 190, "open ~/.contacts", at); body += s
-    body += cursor(x + w(PROMPT + "open ~/.contacts", 15) + 4, y + 190, at)
-    h = y + 214
+    s, at = prompt_line("p3", x, y + 198, "open ~/.contacts", at); body += s
+    body += cursor(x + w(PROMPT + "open ~/.contacts", 15) + 4, y + 198, at)
+    h = y + 226
     out["whoami"] = svg(W, h, window(W, h, "lcky@moscow — zsh — 1:whoami", body), f"{NAME}: {ABOUT}. {PLACE}. Стек: {STACK}", fonts)
 
-    # 2. кнопки контактов + «все репозитории»
-    for name, handle, _ in CONTACTS + [("все репозитории →", "", REPOS_URL)]:
-        label = f"[ {name} {handle} ]" if handle else f"[ {name} ]"
-        bw = int(w(label, 15) + 36)
+    # 2. контакты — три кнопки по трети ширины
+    bw, bh = W / 3, 52
+    for i, (name, handle, _) in enumerate(CONTACTS):
+        x0, x1 = insets(i, 3, bw)
+        cx = (x0 + x1) / 2
         hs = f'<tspan class="d"> {t(handle)}</tspan>' if handle else ""
-        inner = (f'<rect x=".5" y=".5" width="{bw - 1}" height="43" rx="8" fill="{BG}" stroke="{EDGE}"/>'
-                 f'<text x="{bw / 2}" y="27" font-size="15" text-anchor="middle"><tspan class="d">[ </tspan><tspan class="a b">{t(name)}</tspan>{hs}<tspan class="d"> ]</tspan></text>')
-        TEXTS.append(label)
-        key = "btn-repos" if name.startswith("все") else "btn-" + name
-        out[key] = svg(bw, 44, inner, name, fonts)
+        inner = (panel(x0, x1, bh, 8) +
+                 f'<text x="{cx:.1f}" y="{bh / 2 + 5}" font-size="15" text-anchor="middle"><tspan class="d">[ </tspan>'
+                 f'<tspan class="a b">{t(name)}</tspan>{hs}<tspan class="d"> ]</tspan></text>')
+        out[f"btn-{name}"] = svg(round(bw, 2), bh, inner, f"{name} {handle}", fonts)
 
-    # 3. заголовок проектов
-    hh = 72
-    s, _ = prompt_line("p4", 26, 60, "ls -l ~/projects --sort=stars", 0.2)
-    out["projects"] = svg(W, hh, window(W, hh, "2:projects", s, dots=False), "ls -l ~/projects", fonts)
-
-    # 4. карточки проектов
-    CWID, CH = 412, 132
+    # 3. проекты — карточки-окна по половине ширины
+    cw, ch, tb = W / 2, 150, 30
     for i, (name, lang, stars, desc, art) in enumerate(PROJECTS):
-        inner = (f'<rect x=".5" y=".5" width="{CWID - 1}" height="{CH - 1}" rx="10" fill="{BG}" stroke="{EDGE}"/>'
-                 f'<text x="18" y="30" font-size="12" class="d">{t("drwxr-xr-x")}</text>'
-                 f'<text x="{CWID - 18}" y="30" font-size="12" text-anchor="end"><tspan class="d">{t(lang)}  </tspan><tspan class="a">{t("★" + str(stars))}</tspan></text>'
-                 f'<text x="18" y="62" font-size="22" class="c b">{t(name + "/")}</text>')
-        # описание переносим по ширине левой колонки
+        x0, x1 = insets(i % 2, 2, cw)
+        inner = (panel(x0, x1, ch) +
+                 f'<path d="M{x0 + 1} 11a10 10 0 0 1 10-10H{x1 - 11}a10 10 0 0 1 10 10V{tb}H{x0 + 1}z" fill="{BAR}"/>'
+                 f'<path d="M{x0 + 1} {tb}H{x1 - 1}" stroke="{EDGE}"/>'
+                 f'<text x="{x0 + 18}" y="20" font-size="12" class="d">{t("~/projects/" + name)}</text>'
+                 f'<text x="{x1 - 18}" y="20" font-size="12" text-anchor="end"><tspan class="d">{t(lang)}  </tspan><tspan class="a">{t("★" + str(stars))}</tspan></text>'
+                 f'<text x="{x0 + 18}" y="{tb + 38}" font-size="22" class="c b">{t(name + "/")}</text>')
         words, lines, cur = desc.split(), [], ""
         for wd in words:
-            if len(cur) + len(wd) + 1 > 26:
+            if len(cur) + len(wd) + 1 > 25:
                 lines.append(cur); cur = wd
             else:
                 cur = (cur + " " + wd).strip()
         lines.append(cur)
         for j, ln in enumerate(lines[:2]):
-            inner += f'<text x="18" y="{88 + j * 19}" font-size="13">{t(ln)}</text>'
-        ax = CWID - 18
+            inner += f'<text x="{x0 + 18}" y="{tb + 66 + j * 19}" font-size="13">{t(ln)}</text>'
         for j, ln in enumerate(art):
-            inner += f'<text x="{ax}" y="{64 + j * 15}" font-size="11.5" class="a" text-anchor="end" opacity=".85" xml:space="preserve">{t(ln)}</text>'
-        out[f"proj-{name.lower()}"] = svg(CWID, CH, inner, f"{name} — {desc} ({lang}, ★{stars})", fonts)
+            inner += f'<text x="{x1 - 18}" y="{tb + 40 + j * 16}" font-size="11.5" class="a" text-anchor="end" opacity=".85" xml:space="preserve">{t(ln)}</text>'
+        out[f"proj-{name.lower()}"] = svg(round(cw, 2), ch, inner, f"{name} — {desc} ({lang}, ★{stars})", fonts)
 
-    # 5. активность
-    x, y = 26, 74
+    # 4. активность — окно во всю ширину
+    x, y = 28, 78
     body = ""
     s, at = prompt_line("p5", x, y, "git log --since=1.year --oneline | wc -l", 0.3); body += s
-    gx, gy, gw, gh = x, y + 26, W - 2 * x, 70
+    gx, gy, gw, gh = x, y + 28, W - 2 * x, 72
     mx = max(c for _, c in WEEKS) or 1
-    bw = gw / len(WEEKS)
-    bars = ""
-    last_m, last_lbl = None, -9
+    bwk = gw / len(WEEKS)
+    bars, last_m, last_lbl = "", None, -9
     for i, (d, c) in enumerate(WEEKS):
         hgt = 3 if c == 0 else max(5, (c / mx) ** 0.5 * gh)
         op = .22 if c == 0 else .45 + .55 * (c / mx) ** 0.5
-        bx = gx + i * bw
-        bars += f'<rect x="{bx + 1:.1f}" y="{gy + gh - hgt:.1f}" width="{bw - 2:.1f}" height="{hgt:.1f}" rx="1.5" fill="{AMBER}" fill-opacity="{op:.2f}"/>'
+        bx = gx + i * bwk
+        bars += f'<rect x="{bx + 1:.1f}" y="{gy + gh - hgt:.1f}" width="{bwk - 2:.1f}" height="{hgt:.1f}" rx="1.5" fill="{AMBER}" fill-opacity="{op:.2f}"/>'
         m = int(d[5:7])
         if m != last_m and i < len(WEEKS) - 2 and i - last_lbl >= 3:
             bars += f'<text x="{bx + 1:.1f}" y="{gy + gh + 18}" font-size="11" class="d">{t(MONTHS[m - 1])}</text>'
             last_lbl = i
-        if m != last_m:
-            last_m = m
+        last_m = m
     body += f'<g>{reveal(at)}{bars}</g>'
     since = f"{MONTHS_GEN[int(CREATED[5:7]) - 1]} {CREATED[:4]}"
-    body += f'<g>{reveal(at + .3)}<text x="{x}" y="{gy + gh + 50}" font-size="15"><tspan class="a b">{t(str(TOTAL))}</tspan>{t(" коммитов за год  ·  ")}<tspan class="a b">{REPOS}</tspan>{t(" " + plural(REPOS, "репозиторий", "репозитория", "репозиториев") + "  ·  на GitHub с " + since)}</text></g>'
+    body += (f'<g>{reveal(at + .3)}<text x="{x}" y="{gy + gh + 50}" font-size="15"><tspan class="a b">{TOTAL}</tspan>'
+             f'{t(" " + plural(TOTAL, "коммит", "коммита", "коммитов") + " за год  ·  на GitHub с " + since)}</text></g>')
     py = gy + gh + 92
     body += f'<text x="{x}" y="{py}" font-size="15" class="d">{t(PROMPT)}</text>' + cursor(x + w(PROMPT, 15) + 2, py, at + .5)
-    h = py + 26
     upd = datetime.date.today().strftime("%d.%m.%Y")
     body += f'<text x="{W - x}" y="{py}" font-size="11" class="d" text-anchor="end">{t("обновлено " + upd)}</text>'
-    out["activity"] = svg(W, h, window(W, h, "3:activity", body, dots=False), f"{TOTAL} коммитов за год, {REPOS} репозиториев", fonts)
+    h = py + 28
+    out["activity"] = svg(W, h, window(W, h, "2:activity", body, dots=False), f"{TOTAL} коммитов за год", fonts)
+
+    # 5. все репозитории — полоса во всю ширину
+    rh = 52
+    label = f"все {REPOS} {plural(REPOS, 'репозиторий', 'репозитория', 'репозиториев')} →"
+    inner = (panel(0, W, rh, 8) +
+             f'<text x="{W / 2}" y="{rh / 2 + 5}" font-size="15" text-anchor="middle"><tspan class="d">[ </tspan>'
+             f'<tspan class="a b">{t(label)}</tspan><tspan class="d"> ]</tspan></text>')
+    out["btn-repos"] = svg(W, rh, inner, label, fonts)
     return out
 
 
@@ -277,26 +297,18 @@ def img(k, attrs):
     return f'<img src="{names[k]}" {attrs}>'
 
 
-btns = "&nbsp;".join(f'<a href="{url}">{img("btn-" + n, f'height="44" alt="{n} {h}"')}</a>' for n, h, url in CONTACTS)
-projs = PROJECTS
-cards = [f'<a href="https://github.com/lackyhy/{p[0]}">{img("proj-" + p[0].lower(), f'width="49%" alt="{p[0]}: {p[3]}"')}</a>' for p in projs]
-readme = f"""<div align="center">
-
-{img("whoami", f'width="100%" alt="{NAME} — {ABOUT}"')}
-
-{btns}
-
-{img("projects", 'width="100%" alt="ls -l ~/projects"')}
-
-{cards[0]}&nbsp;{cards[1]}
-{cards[2]}&nbsp;{cards[3]}
-
-{img("activity", f'width="100%" alt="{TOTAL} коммитов за год"')}
-
-<a href="{REPOS_URL}">{img("btn-repos", 'height="44" alt="все репозитории"')}</a>
-
-</div>
-"""
+# Всё — одним абзацем через <br>: соседние картинки без пробелов, ширины в сумме ровно 100%
+btns = "".join(f'<a href="{url}">{img("btn-" + n, f'width="33.333%" alt="{n} {h}"')}</a>' for n, h, url in CONTACTS)
+cards = [f'<a href="https://github.com/lackyhy/{p[0]}">{img("proj-" + p[0].lower(), f'width="50%" alt="{p[0]}: {p[3]}"')}</a>' for p in PROJECTS]
+rows = [
+    img("whoami", f'width="100%" alt="{NAME} — {ABOUT}"'),
+    btns,
+    cards[0] + cards[1],
+    cards[2] + cards[3],
+    img("activity", f'width="100%" alt="{TOTAL} коммитов за год"'),
+    f'<a href="{REPOS_URL}">{img("btn-repos", 'width="100%" alt="все репозитории"')}</a>',
+]
+readme = '<p align="center">\n' + "<br>\n".join(rows) + "\n</p>\n"
 open(os.path.join(OUT, "README.md"), "w").write(readme)
 for k, fn in names.items():
     print(f"{os.path.getsize(os.path.join(OUT, fn)) // 1024:4d} КБ  {fn}")

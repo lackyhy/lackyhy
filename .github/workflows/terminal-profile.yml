@@ -20,16 +20,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: зависимости и шрифт JetBrains Mono
+      - name: зависимости
         run: |
           pip install -q fonttools brotli
-          curl -sSL -o jbm.zip https://github.com/JetBrains/JetBrainsMono/releases/download/v2.304/JetBrainsMono-2.304.zip
-          unzip -q -o jbm.zip 'fonts/ttf/JetBrainsMono-Regular.ttf' 'fonts/ttf/JetBrainsMono-Bold.ttf' -d jbm
       - name: собрать профиль
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          FONT_REGULAR: jbm/fonts/ttf/JetBrainsMono-Regular.ttf
-          FONT_BOLD: jbm/fonts/ttf/JetBrainsMono-Bold.ttf
         run: python .terminal/gen.py .
       - name: закоммитить, если что-то поменялось
         run: |
