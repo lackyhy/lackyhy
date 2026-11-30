@@ -1,0 +1,39 @@
+name: Terminal profile
+
+on:
+  schedule:
+    - cron: "17 3 * * *"   # раз в сутки обновляет коммиты, звёзды и число репозиториев
+  workflow_dispatch:
+  push:
+    paths:
+      - .terminal/**
+      - .github/workflows/terminal-profile.yml
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: зависимости и шрифт JetBrains Mono
+        run: |
+          pip install -q fonttools brotli
+          curl -sSL -o jbm.zip https://github.com/JetBrains/JetBrainsMono/releases/download/v2.304/JetBrainsMono-2.304.zip
+          unzip -q -o jbm.zip 'fonts/ttf/JetBrainsMono-Regular.ttf' 'fonts/ttf/JetBrainsMono-Bold.ttf' -d jbm
+      - name: собрать профиль
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          FONT_REGULAR: jbm/fonts/ttf/JetBrainsMono-Regular.ttf
+          FONT_BOLD: jbm/fonts/ttf/JetBrainsMono-Bold.ttf
+        run: python .terminal/gen.py .
+      - name: закоммитить, если что-то поменялось
+        run: |
+          git add -A README.md assets/term
+          if git diff --cached --quiet; then echo "без изменений"; exit 0; fi
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Обновил профиль"
+          git push
