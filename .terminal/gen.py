@@ -254,8 +254,16 @@ files = build(fonts)
 
 tdir = os.path.join(OUT, "assets", "term")
 os.makedirs(tdir, exist_ok=True)
-for old in os.listdir(tdir):  # старые картинки с прежними хэшами больше не нужны
-    if old.endswith(".svg"):
+# GitHub несколько минут показывает закэшированный README — оставляем картинки, на которые
+# ссылается предыдущая версия, и удаляем всё, что старше неё
+import re
+prev = set()
+try:
+    prev = set(re.findall(r"assets/term/([\w.-]+\.svg)", open(os.path.join(OUT, "README.md")).read()))
+except OSError:
+    pass
+for old in os.listdir(tdir):
+    if old.endswith(".svg") and old not in prev:
         os.remove(os.path.join(tdir, old))
 names = {}
 for k, v in files.items():
